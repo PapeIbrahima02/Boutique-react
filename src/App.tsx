@@ -4,26 +4,33 @@ import { Entete } from "./components/Entete";
 import { catalogue } from "./catalogue";
 import { Catalogue } from "./components/Catalogue";
 import type { LignePanier, Produit } from "./types";
-import { ajouterAuPanier } from "./panier";
+import { ajouterAuPanier, retirerDuPanier } from "./panier";
 import { nombreArticles } from "./panier";
+import { Panier } from "./components/Panier";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
 
   function aujouter(produit: Produit): void {
     setPanier(ajouterAuPanier(panier, produit))
-  }
+  };
+
+  function retirer(idProduit: number): void {
+    setPanier(retirerDuPanier(panier, idProduit))
+  };
 
   return(
     <>
       <Entete nombreArticle={nombreArticles(panier)} />;
       <main className="page">
         <section>
-          <Catalogue produits={catalogue} onAjouter={aujouter}/>
+          <Catalogue produits={catalogue} onAjouter={aujouter} />
         </section>
-        <aside className="panier">
+        {/* <aside className="panier">
           <h2>Mon panier</h2>
-        </aside>
+        </aside> */}
+
+        <Panier lignes={panier} onRetirer={retirer} />
       </main>
     </>
   );
