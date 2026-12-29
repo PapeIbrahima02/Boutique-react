@@ -6,6 +6,7 @@ import type { LignePanier, Produit } from "./types";
 import { ajouterAuPanier, retirerDuPanier } from "./panier";
 import { nombreArticles } from "./panier";
 import { Panier } from "./components/Panier";
+import { BarreFiltres } from "./components/BarreFiltres";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
@@ -31,26 +32,17 @@ function App() {
     <>
       <Entete nombreArticle={nombreArticles(panier)} />;
       <main className="page">
+        
         <section>
-          <div className="filtres">
-            <input 
-              type="search" placeholder="Rechercher un produit" value={recherche} 
-              onChange={(evenment) => setRecherche(evenment.target.value)}
-            />
-            <select name="" id="" value={categorie} onChange={(evenment) => setCategorie(evenment.target.value)}>
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
+          <BarreFiltres 
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
           <Catalogue produits={produitsAffiches} onAjouter={aujouter} />
         </section>
-        {/* <aside className="panier">
-          <h2>Mon panier</h2>
-        </aside> */}
-
+        
         <Panier lignes={panier} onRetirer={retirer} />
       </main>
     </>
