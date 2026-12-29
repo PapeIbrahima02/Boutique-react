@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# boutique-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique écrite avec React et TypeScript : catalogue, recherche, filtre par catégorie et panier avec total en francs CFA.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des deux ateliers
+
+### Les appels de réaffichage
+
+Dans l'atelier 1, j'ai écrit `afficherPanier()` 4 fois et `afficherCatalogue()` 3 fois.
+Dans l'atelier 2, je ne les écris jamais : React réaffiche automatiquement quand l'état change.
+
+### Les fichiers identiques
+
+`types.ts`, `catalogue.ts`, `outils.ts` et `panier.ts` sont identiques.
+Ils contiennent uniquement des données, des types et des calculs, sans `document` : ils ne dépendent donc pas de la façon d'afficher la page.
+
+### Mon ressenti
+
+- Un avantage de React : le découpage en composants des éléments de la boutique.
+- Une difficulté : un peu du mal avec les états (useState).
